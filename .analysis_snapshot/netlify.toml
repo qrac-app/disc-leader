@@ -1,0 +1,14 @@
+[build]
+  command = "vite build"
+  publish = "dist/client"
+
+[build.environment]
+  NODE_VERSION = "24"
+  SECRETS_SCAN_OMIT_KEYS = "VITE_CONVEX_URL,VITE_CLERK_PUBLISHABLE_KEY,CONVEX_DEPLOYMENT"
+
+[context.deploy-preview]
+  command = "bash -lc \"echo 'Building preview (skipping Convex deploy)...' && bun run build && echo '🎉 Preview build completed successfully'\""
+
+[dev]
+  command = "vite dev"
+  port = 3000
